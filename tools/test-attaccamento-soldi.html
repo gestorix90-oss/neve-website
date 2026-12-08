@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://pagead2.googlesyndication.com https://*.googlesyndication.com https://*.google.com https://*.doubleclick.net https://partner.googleadservices.com https://adservice.google.com https://tpc.googlesyndication.com https://www.googletagservices.com https://fundingchoicesmessages.google.com https://fonts.googleapis.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://api.web3forms.com https://api.coingecko.com https://*.googlesyndication.com https://*.google.com https://*.doubleclick.net; frame-src https://*.doubleclick.net https://*.googlesyndication.com https://*.google.com https://www.youtube.com; media-src 'self' blob: https:; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="google-adsense-account" content="ca-pub-8921798913364952">
+    <title>Test Attaccamento ai Soldi — Qual è il tuo stile? (2 minuti)</title>
+    <meta name="description" content="Self-test gratuito in 6 domande: sicuro, ansioso, evitante o disorganizzato. Scopri il tuo stile di attaccamento ai soldi e cosa fare dopo. Nessun dato salvato.">
+    <meta name="keywords" content="test attaccamento ai soldi, psicologia del denaro, stile ansioso evitante disorganizzato sicuro, rapporto con i soldi, quiz finanza personale">
+    <link rel="canonical" href="https://soldichiari.com/tools/test-attaccamento-soldi.html">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <!-- GOOGLE_FONT_PLACEHOLDER -->
+    <style>
+        :root {
+            --primary: #7fa9d6;
+            --primary-hover: #1d4ed8;
+            --bg: #0a1526;
+            --card-bg: #12203a;
+            --card-border: #26395a;
+            --text-main: #e9f1fa;
+            --text-muted: #a8bdd6;
+            --accent-green: #10b981;
+            --accent-yellow: #8fb8e0;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', sans-serif; }
+        body { background-color: var(--bg); color: var(--text-main); line-height: 1.6; padding: 16px; }
+        .container { max-width: 860px; margin: 0 auto; }
+        header { text-align: center; margin-bottom: 24px; padding: 16px 0; }
+        header h1 { font-size: 2rem; font-weight: 800; color: #fff; margin-bottom: 8px; }
+        header p { color: var(--text-muted); font-size: 1rem; }
+        .card { background-color: var(--card-bg); border: 1px solid var(--card-border); border-radius: 12px; padding: 24px; box-shadow: 0 4px 6px -1px rgba(0,0,0,.2); margin-bottom: 20px; }
+        .q-block { margin-bottom: 22px; }
+        .q-title { font-size: 1.02rem; font-weight: 700; color: #fff; margin-bottom: 10px; }
+        .q-num { color: var(--primary); }
+        .opt { display: flex; align-items: flex-start; gap: 10px; padding: 10px 12px; border: 1px solid var(--card-border); border-radius: 8px; margin-bottom: 8px; cursor: pointer; transition: border-color .2s, background .2s; }
+        .opt:hover { border-color: var(--primary); background: #16264a; }
+        .opt input { margin-top: 4px; accent-color: var(--primary); width: 17px; height: 17px; flex-shrink: 0; }
+        .opt span { font-size: .93rem; color: var(--text-muted); }
+        .btn-calc { width: 100%; padding: 14px; background-color: var(--primary); color: #fff; border: none; border-radius: 8px; font-size: 1rem; font-weight: 600; cursor: pointer; transition: background-color .2s; margin-top: 8px; }
+        .btn-calc:hover { background-color: var(--primary-hover); }
+        #risultato { display: none; }
+        .res-title { font-size: 1.5rem; font-weight: 800; color: #9ec5ea; margin-bottom: 10px; }
+        .res-body { color: var(--text-muted); font-size: .96rem; }
+        .res-body strong { color: #e9f1fa; }
+        .res-links { margin-top: 16px; display: flex; flex-wrap: wrap; gap: 10px; }
+        .res-links a { display: inline-block; padding: 10px 14px; background: #0a1526; border: 1px solid #9ec5ea; border-radius: 8px; color: #9ec5ea; text-decoration: none; font-size: .88rem; font-weight: 600; }
+        .res-links a:hover { background: #16264a; }
+        .note { font-size: .8rem; color: var(--text-muted); margin-top: 14px; border-top: 1px dashed var(--card-border); padding-top: 10px; }
+        .score-bar { height: 10px; border-radius: 6px; background: #0a1526; overflow: hidden; display: flex; margin: 14px 0 4px; }
+        .score-bar div { height: 100%; }
+        .legend { display: flex; flex-wrap: wrap; gap: 12px; font-size: .78rem; color: var(--text-muted); }
+        .dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 4px; }
+        .seo-content { background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 12px; padding: 28px; margin-bottom: 32px; }
+        .seo-content h2 { font-size: 1.4rem; margin-bottom: 14px; color: #fff; }
+        .seo-content h3 { font-size: 1.1rem; margin-top: 18px; margin-bottom: 8px; color: #9ec5ea; }
+        .seo-content p, .seo-content ul { color: var(--text-muted); font-size: .95rem; margin-bottom: 12px; }
+        .seo-content ul { padding-left: 20px; }
+        .int-links a { color: #9ec5ea !important; }
+        footer { text-align: center; padding: 24px 0; color: var(--text-muted); font-size: .8rem; border-top: 1px solid #26395a; }
+        footer a { color: #9ec5ea; text-decoration: none; }
+    </style>
+<meta property="og:title" content="Test Attaccamento ai Soldi — Qual è il tuo stile?">
+<meta property="og:description" content="6 domande, 2 minuti: sicuro, ansioso, evitante o disorganizzato? Scopri il tuo stile di attaccamento ai soldi. Risultato a schermo, nessun dato salvato.">
+<meta property="og:url" content="https://soldichiari.com/tools/test-attaccamento-soldi.html">
+<meta property="og:site_name" content="SoldiChiari">
+<meta property="og:locale" content="it_IT">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://soldichiari.com/assets/img/ai/logo-soldichiari-1024.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://soldichiari.com/assets/img/ai/logo-soldichiari-1024.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Test Attaccamento ai Soldi — Qual è il tuo stile?", "url": "https://soldichiari.com/tools/test-attaccamento-soldi.html", "applicationCategory": "FinanceApplication", "operatingSystem": "Web", "description": "Self-test in 6 domande sul proprio rapporto con il denaro: stile sicuro, ansioso, evitante o disorganizzato. Risultato immediato con indicazioni pratiche. Nessun dato personale viene salvato o inviato.", "inLanguage": "it-IT", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "publisher": {"@type": "Organization", "name": "SoldiChiari", "logo": {"@type": "ImageObject", "url": "https://soldichiari.com/assets/img/ai/logo-soldichiari-1024.png", "width": 1024, "height": 1024}}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "@id": "https://soldichiari.com/#website", "name": "SoldiChiari", "url": "https://soldichiari.com/", "inLanguage": "it-IT", "publisher": {"@id": "https://soldichiari.com/#organization"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://soldichiari.com/"}, {"@type": "ListItem", "position": 2, "name": "Strumenti", "item": "https://soldichiari.com/strumenti.html"}, {"@type": "ListItem", "position": 3, "name": "Test Attaccamento ai Soldi", "item": "https://soldichiari.com/tools/test-attaccamento-soldi.html"}]}</script>
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {"@type": "Question", "name": "Il test sull'attaccamento ai soldi è una diagnosi?", "acceptedAnswer": {"@type": "Answer", "text": "No. È un questionario auto-illustrativo ispirato ai quattro stili di attaccamento descritti dalla psicologia dell'adulto (Bowlby, Bartholomew) e applicati al rapporto con il denaro. Serve a riconoscere uno schema, non a diagnosticare nulla. Per difficoltà persistenti rivolgersi a un professionista della salute mentale."}},
+    {"@type": "Question", "name": "Le mie risposte vengono salvate?", "acceptedAnswer": {"@type": "Answer", "text": "No. Il calcolo avviene interamente nel tuo browser: le risposte non vengono inviate a server, non vengono salvate e non ci sono cookie di profilazione legati al test."}},
+    {"@type": "Question", "name": "Esiste uno stile di attaccamento 'giusto'?", "acceptedAnswer": {"@type": "Answer", "text": "Nessuno dei quattro stili è una condanna. Lo stile sicuro è l'approdo più stabile, ma le ricerche sull'attaccamento adulto mostrano che gli schemi possono evolvere con pratiche concrete: monitoraggio del conto, regole automatiche, conversazioni sul denaro. Il test serve a capire da dove parti."}}
+  ]
+}</script>
+    <link rel="alternate" type="application/rss+xml" title="Feed articoli SoldiChiari" href="https://soldichiari.com/feed.xml">
+<meta name="author" content="Neve">
+</head>
+<body>
+
+<div style="background:#0a1526;border-bottom:1px solid #26395a;padding:10px 16px;text-align:center;font-family:'Inter',sans-serif">
+    <a href="../index.html" style="color:#9ec5ea;text-decoration:none;font-weight:600">⚙️ SoldiChiari</a>
+    <span style="color:#3a5273;margin:0 8px">·</span>
+    <a href="../strumenti.html" style="color:#a8bdd6;text-decoration:none">🛠️ Strumenti</a>
+    <span style="color:#3a5273;margin:0 8px">·</span>
+    <a href="../blog/blog.html" style="color:#a8bdd6;text-decoration:none">📝 Blog</a>
+</div>
+
+<div class="container">
+    <header>
+        <h1>Test: qual è il tuo attaccamento ai soldi?</h1>
+        <p>6 domande, 2 minuti. Scopri se il tuo rapporto con il denaro è <strong>sicuro</strong>, <strong>ansioso</strong>, <strong>evitante</strong> o <strong>disorganizzato</strong>. Risultato a schermo — nulla viene salvato.</p>
+    </header>
+
+    <div class="card">
+        <form id="quiz" onsubmit="event.preventDefault(); mostraRisultato();">
+
+            <div class="q-block">
+                <p class="q-title"><span class="q-num">1.</span> Quando apri l'app della banca?</p>
+                <label class="opt"><input type="radio" name="q1" value="S" required><span>Quando mi serve: una, due volte a settimana, senza batticuore</span></label>
+                <label class="opt"><input type="radio" name="q1" value="A"><span>Anche più volte al giorno, spesso senza un motivo preciso</span></label>
+                <label class="opt"><input type="radio" name="q1" value="E"><span>Raramente: ho il timore di cosa potrei trovare</span></label>
+                <label class="opt"><input type="radio" name="q1" value="D"><span>A intermittenza: per giorni la controllo, poi sparisce dai radar per settimane</span></label>
+            </div>
+
+            <div class="q-block">
+                <p class="q-title"><span class="q-num">2.</span> Spesa imprevista di 300 € (l'auto, un dentista). Cosa succede dentro di te?</p>
+                <label class="opt"><input type="radio" name="q2" value="S" required><span>La copro con quel che ho da parte e riorganizzo il mese. Si sistema</span></label>
+                <label class="opt"><input type="radio" name="q2" value="A"><span>Pensiero fisso anche la notte, ripeto "non doveva capitare adesso"</span></label>
+                <label class="opt"><input type="radio" name="q2" value="E"><span>La ignoro il più a lungo possibile: forse si risolve da sola</span></label>
+                <label class="opt"><input type="radio" name="q2" value="D"><span>Uso il primo strumento di pagamento disponibile, senza un piano</span></label>
+            </div>
+
+            <div class="q-block">
+                <p class="q-title"><span class="q-num">3.</span> Arriva lo stipendio. La prima cosa che fai è:</p>
+                <label class="opt"><input type="radio" name="q3" value="S" required><span>Mettere da parte la quota decisa, prima di toccare il resto</span></label>
+                <label class="opt"><input type="radio" name="q3" value="A"><span>Ricontrollare che siano usciti tutti i pagamenti, anche due volte</span></label>
+                <label class="opt"><input type="radio" name="q3" value="E"><span>Non registro nulla: le spese "si vedono da sole" a fine mese</span></label>
+                <label class="opt"><input type="radio" name="q3" value="D"><span>Dipende dall'umore: un mese risparmio, quello dopo non so dove sono finiti</span></label>
+            </div>
+
+            <div class="q-block">
+                <p class="q-title"><span class="q-num">4.</span> Parlare di soldi in casa (partner, famiglia) per te è:</p>
+                <label class="opt"><input type="radio" name="q4" value="S" required><span>Normale: cifre sul tavolo, decisioni insieme, senza dramma</span></label>
+                <label class="opt"><input type="radio" name="q4" value="A"><span>Lo farei, ma temo di sembrare in difetto o di litigare</span></label>
+                <label class="opt"><input type="radio" name="q4" value="E"><span>Se l'argomento si avvicina, cambio stanza o cambio discorso</span></label>
+                <label class="opt"><input type="radio" name="q4" value="D"><span>Se ne parla solo quando le cose sono già andate male</span></label>
+            </div>
+
+            <div class="q-block">
+                <p class="q-title"><span class="q-num">5.</span> Le bollette e gli estratti conto che arrivano:</p>
+                <label class="opt"><input type="radio" name="q5" value="S" required><span>Li apro, li pago, archivio. Pochi minuti</span></label>
+                <label class="opt"><input type="radio" name="q5" value="A"><span>Li apro con il cuore in gola, anche se poi risulta tutto ok</span></label>
+                <label class="opt"><input type="radio" name="q5" value="E"><span>Qualcuna resta chiusa sul tavolo per giorni</span></label>
+                <label class="opt"><input type="radio" name="q5" value="D"><span>In questo momento non saprei dirti con precisione quante sono in sospeso</span></label>
+            </div>
+
+            <div class="q-block">
+                <p class="q-title"><span class="q-num">6.</span> Tra un anno, sui soldi, immagini:</p>
+                <label class="opt"><input type="radio" name="q6" value="S" required><span>Un obiettivo realistico, con tappe verificabili</span></label>
+                <label class="opt"><input type="radio" name="q6" value="A"><span>Soprattutto gli scenari peggiori: perdere il lavoro, il conto che si svuota</span></label>
+                <label class="opt"><input type="radio" name="q6" value="E"><span>Niente: progettare sembra inutile, tanto le cose vanno come vanno</span></label>
+                <label class="opt"><input type="radio" name="q6" value="D"><span>Progetti grandiosi iniziati e poi mollati a metà</span></label>
+            </div>
+
+            <button type="submit" class="btn-calc">Vedi il mio stile →</button>
+        </form>
+    </div>
+
+    <div class="card" id="risultato" role="status" aria-live="polite">
+        <p class="res-title" id="res-titolo"></p>
+        <p class="res-body" id="res-corpo"></p>
+        <div class="score-bar" id="res-bar" aria-hidden="true"></div>
+        <div class="legend" id="res-legend"></div>
+        <div class="res-links" id="res-links"></div>
+        <p class="note">⚠️ Questo questionario è auto-illustrativo e <strong>non è una diagnosi psicologica</strong>. Gli stili di attaccamento adulto (Bowlby; Bartholomew &amp; Horowitz) descrivono tendenze, non etichette definitive: cambiano con la pratica. Se il rapporto con il denaro ti causa sofferenza persistente, parlane con un professionista della salute mentale. Nessun dato delle tue risposte lascia questo browser.</p>
+        <p style="margin-top:10px"><button class="btn-calc" style="max-width:260px" onclick="riparti()">↻ Rifai il test</button></p>
+    </div>
+
+    <div class="seo-content">
+        <h2>I 4 stili di attaccamento applicati ai soldi</h2>
+        <p>La teoria dell'attaccamento — nata con John Bowlby per descrivere il legame tra bambino e figure di accudimento, ed estesa all'adulto da Bartholomew e Horowitz — individua quattro modi di stare nelle relazioni. Le stesse quattro dinamiche si ripresentano nel rapporto con il denaro, perché i soldi per molti sono una <em>risorsa di sicurezza emotiva</em>, non solo un conto.</p>
+
+        <h3>Stile sicuro con i soldi</h3>
+        <p>Conto controllato senza ossessione, imprevisti gestiti con quello che c'è, conversazioni sul denaro possibili. Il punto non è quanto si guadagna: è che la cifra che porti a casa non governa il tuo umore. Se hai i numeri bassi ma dormi, sei più "sicuro" di chi ha cifre alte e vive con il fiatone.</p>
+
+        <h3>Stile ansioso</h3>
+        <p>Controllo del conto compulsivo, rimuginio notturno anche quando i conti tornano, bisogno di rassicurazione. L'ansia non si spegne nemmeno con un cuscinetto: si sposta su un oggetto diverso. Il rimedio non è "smettere di controllare", è <strong>canalizzare</strong>: un budget scritto trasforma la paura in numeri e i numeri si gestiscono.</p>
+
+        <h3>Stile evitante</h3>
+        <p>Evitare l'argomento denaro, non aprire le mail della banca, rimandare le decisioni: "se non guardo, il problema non esiste". L'evitamento protegge a breve e logora a lungo, perché gli interessi di mora e le scadenze non rispettano i silenzi. Il primo passo è un appuntamento fisso di 10 minuti a settimana con i propri numeri.</p>
+
+        <h3>Stile disorganizzato</h3>
+        <p>Il più difficile da riconoscere: l'approccio ai soldi oscilla tra iper-controllo e abbandono totale, spesso nello stesso mese. Regole date e subito tradite, progetti a metà. Di solito è il segnale che sotto i numeri c'è un tema emotivo: e allora prima si mette un sistema minimo (un bonifico automatico di importo piccolo, ridicolo se serve), poi si sistemano le altre cose.</p>
+
+        <h3>Qual è il passo successivo</h3>
+        <ul class="int-links">
+            <li>Il quadro completo (con fonti) è nell'articolo: <a href="../blog/psicologia-denaro-pensiero-diverso.html">Attaccamento ai soldi: i 4 stili</a></li>
+            <li>Se ti riconosci nell'<strong>ansioso</strong>: <a href="savings-simulator.html">simulatore fondo emergenza</a> — vedere la cifra che ti serve la rende gestibile</li>
+            <li>Se ti riconosci nell'<strong>evitante</strong>: <a href="calcolo-stipendio-netto.html">calcolatore stipendio netto 2026</a> — 2 minuti, e i tuoi numeri sono nero su bianco</li>
+            <li>Se ti riconosci nel <strong>disorganizzato</strong>: <a href="debt-tracker.html">gestionale debiti</a> — prima li vedi tutti, prima escono dalla nebbia</li>
+        </ul>
+
+        <h2 style="margin-top:26px">Domande frequenti</h2>
+        <h3>Il test sull'attaccamento ai soldi è una diagnosi?</h3>
+        <p>No. È un questionario auto-illustrativo ispirato ai quattro stili di attaccamento descritti dalla psicologia dell'adulto (Bowlby, Bartholomew) e applicati al rapporto con il denaro. Serve a riconoscere uno schema, non a diagnosticare nulla. Per difficoltà persistenti rivolgersi a un professionista della salute mentale.</p>
+        <h3>Le mie risposte vengono salvate?</h3>
+        <p>No. Il calcolo avviene interamente nel tuo browser: le risposte non vengono inviate a server, non vengono salvate e non ci sono cookie di profilazione legati al test.</p>
+        <h3>Esiste uno stile di attaccamento 'giusto'?</h3>
+        <p>Nessuno dei quattro stili è una condanna. Lo stile sicuro è l'approdo più stabile, ma le ricerche sull'attaccamento adulto mostrano che gli schemi possono evolvere con pratiche concrete: monitoraggio del conto, regole automatiche, conversazioni sul denaro. Il test serve a capire da dove parti.</p>
+        </div>
+</div>
+
+<footer>
+    <p><a href="../index.html">SoldiChiari</a> · <a href="../strumenti.html">Strumenti gratuiti</a> · <a href="../blog/blog.html">Blog</a> · <a href="../privacy.html">Privacy</a></p>
+    <p style="margin-top:6px">Zero email, zero registrazione, zero dati raccolti: il test gira solo nel tuo browser.</p>
+</footer>
+
+<!-- Cookie banner (consenso tecnico + pubblicitario) -->
+<div id="cookie-banner" class="cookie-banner hidden">
+    <button class="cookie-close" onclick="closeCookieBanner()">✕</button>
+    <div class="cookie-content">
+        <p>🍪 Usiamo cookie tecnici necessari al funzionamento del sito. Per la pubblicità Google mostra un proprio messaggio di consenso: puoi accettare o rifiutare gli annunci, e cambiare scelta quando vuoi dalla <a href="../privacy.html">Privacy e Cookie Policy</a>.</p>
+        <div class="cookie-buttons">
+            <button class="btn btn-sm btn-outline" onclick="closeCookieBanner()">Rifiuta</button>
+            <button class="btn btn-sm btn-primary" onclick="acceptCookies()">Accetta</button>
+        </div>
+    </div>
+</div>
+<script>
+// Sicurezza: tutti i valori passati a innerHTML sono costanti statiche di questo file
+// (oggetto DATI e valori 'S'/'A'/'E'/'D' dei radio) — nessun input utente libero viene interpolato.
+(function(){
+  if (window.acceptCookies) return;
+  function el(){return document.getElementById('cookieBanner')||document.getElementById('cookie-banner')||document.getElementById('cookieConsent');}
+  window.acceptCookies=function(){try{localStorage.setItem('soldichiari_cookies','accepted');localStorage.setItem('cookie-ok','1');}catch(e){}
+    if(window.__scAds)window.__scAds();
+    var b=el(); if(!b)return; b.style.transition='transform .4s ease, opacity .4s ease'; b.style.transform='translateY(100%)'; b.style.opacity='0';
+    setTimeout(function(){b.classList.add('hidden');},400);};
+  window.declineCookies=function(){try{localStorage.setItem('soldichiari_cookies','declined');}catch(e){}
+    var b=el(); if(b)b.classList.add('hidden');};
+  window.closeCookieBanner=function(){window.declineCookies();};
+  var b=el(); if(!b)return; var c=null; try{c=localStorage.getItem('soldichiari_cookies');}catch(e){}
+  if(c==='accepted'){b.classList.add('hidden');}else{setTimeout(function(){b.classList.remove('hidden');},800);};
+})();
+
+// Stili CSS del banner cookie (locali, come nelle altre pagine tools senza assets/js/script.js)
+(function(){var css='.cookie-banner{position:fixed;left:12px;right:12px;bottom:12px;z-index:9999;background:#12203a;border:1px solid #26395a;border-radius:12px;padding:16px 20px;max-width:760px;margin:0 auto;box-shadow:0 8px 24px rgba(0,0,0,.4);font-family:Inter,sans-serif}.cookie-banner.hidden{display:none}.cookie-banner .cookie-close{position:absolute;top:8px;right:10px;background:none;border:none;color:#a8bdd6;font-size:14px;cursor:pointer}.cookie-banner p{color:#a8bdd6;font-size:.85rem;margin:0}.cookie-banner a{color:#9ec5ea}.cookie-banner .cookie-buttons{display:flex;gap:10px;margin-top:10px}.cookie-banner .btn{padding:8px 16px;border-radius:8px;font-size:.85rem;cursor:pointer;border:1px solid #26395a}.cookie-banner .btn-primary{background:#7fa9d6;color:#fff;border:none}.cookie-banner .btn-outline{background:transparent;color:#a8bdd6}';var s=document.createElement('style');s.textContent=css;document.head.appendChild(s);})();
+
+var DATI = {
+  S: { nome: "SICURO", colore: "#10b981",
+       testo: "Il tuo è uno stile <strong>sicuro</strong>: i numeri li guardi, li muovi e non ti definiscono. Non è questione di quanto porti a casa — è il fatto che la cifra che porti a casa non governa il tuo umore. Il tuo rischio? Credere che basti: un cuscinetto di emergenza trasforma la serenità in blindatura.",
+       link: [["Simula il fondo emergenza", "savings-simulator.html"]] },
+  A: { nome: "ANSIOSO", colore: "#8fb8e0",
+       testo: "Il tuo è uno stile <strong>ansioso</strong>: controlli, rimugini, rivischi. La paradossale notizia buona: la tua iper-vigilanza è energia — va solo <strong>canalizzata</strong> e non spenta. Un budget scritto e un fondo emergenza tolgono terreno all'ansia: i numeri si gestiscono, le paure no.",
+       link: [["Simula il fondo emergenza", "savings-simulator.html"], ["Calcola il tuo netto 2026", "calcolo-stipendio-netto.html"]] },
+  E: { nome: "EVITANTE", colore: "#e0a13c",
+       testo: "Il tuo è uno stile <strong>evitante</strong>: finché non guardi, il problema sembra non esistere. Ma gli interessi e le scadenze non rispettano i silenzi. Il primo passo non è mettere a posto tutto: è un <strong>appuntamento di 10 minuti a settimana</strong> con i tuoi numeri. Solo quello.",
+       link: [["Calcola il tuo netto 2026", "calcolo-stipendio-netto.html"], ["Vedi tutti i debiti in 5 minuti", "debt-tracker.html"]] },
+  D: { nome: "DISORGANIZZATO", colore: "#f87171",
+       testo: "Il tuo è uno stile <strong>disorganizzato</strong>: oscilli tra iper-controllo e abbandono, regole date e subito tradite. Di solito sotto c'è una componente emotiva, non pigrizia. La cura è <strong>minuscola e automatica</strong>: un bonifico piccolo, fisso, il giorno dopo lo stipendio — anche ridicolo, purché non dipenda dalla tua volontà.",
+       link: [["Debiti: vedi la mappa", "debt-tracker.html"], ["Perché succede (articolo)", "../blog/psicologia-denaro-pensiero-diverso.html"]] }
+};
+
+function conta(){
+  var score = {S:0,A:0,E:0,D:0};
+  for (var i=1;i<=6;i++){ var r=document.querySelector('input[name="q'+i+'"]:checked'); if(r) score[r.value]++; }
+  return score;
+}
+
+function mostraRisultato(){
+  var s = conta();
+  var max = Math.max(s.S,s.A,s.E,s.D);
+  var dominanti = Object.keys(s).filter(function(k){return s[k]===max;});
+  var box = document.getElementById('risultato');
+  var titolo = document.getElementById('res-titolo');
+  var corpo = document.getElementById('res-corpo');
+  var links = document.getElementById('res-links');
+
+  if (dominanti.length === 1) {
+    var d = DATI[dominanti[0]];
+    titolo.innerHTML = "Il tuo stile dominante: " + d.nome + " (" + max + "/6)";
+    corpo.innerHTML = d.testo;
+    links.innerHTML = d.link.map(function(l){return '<a href="'+l[1]+'">'+l[0]+' →</a>';}).join('') + '<a href="../blog/psicologia-denaro-pensiero-diverso.html">Leggi i 4 stili →</a>';
+  } else {
+    var nomi = dominanti.map(function(k){return DATI[k].nome;});
+    titolo.innerHTML = "Sei un mix: " + nomi.join(" + ") + " (" + max + "/6)";
+    corpo.innerHTML = "Nessuno stile domina: cambi approccio a seconda del periodo o della cifra in gioco. È comune — e non è un difetto: è un segnale che il sistema ancora non regge da solo. Parti dall'articolo per capire quale corda toccare per prima.";
+    links.innerHTML = '<a href="../blog/psicologia-denaro-pensiero-diverso.html">Leggi i 4 stili →</a><a href="debt-tracker.html">Metti tutto in un elenco →</a>';
+  }
+
+  var bar = document.getElementById('res-bar');
+  var leg = document.getElementById('res-legend');
+  bar.innerHTML = ''; leg.innerHTML = '';
+  var tot = 6;
+  Object.keys(s).forEach(function(k){
+    if (s[k] > 0) {
+      var seg = document.createElement('div');
+      seg.style.width = (s[k]/tot*100) + '%';
+      seg.style.background = DATI[k].colore;
+      bar.appendChild(seg);
+    }
+    leg.innerHTML += '<span><span class="dot" style="background:'+DATI[k].colore+'"></span>'+DATI[k].nome+' '+s[k]+'</span>';
+  });
+
+  box.style.display = 'block';
+  box.scrollIntoView({behavior:'smooth', block:'start'});
+}
+
+function riparti(){
+  document.getElementById('quiz').reset();
+  document.getElementById('risultato').style.display = 'none';
+  window.scrollTo({top: 0, behavior: 'smooth'});
+}
+</script>
+</body>
+</html>
