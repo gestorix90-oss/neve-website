@@ -5,7 +5,8 @@
    ============================================= */
 
 /* ============ IMPORT ============ */
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap');
+/* Inter/JetBrains Mono self-hosted in theme.css (@font-face woff2):
+   import Google Fonts rimosso 2026-12-14 (render-blocking + GDPR). */
 
 /* ============ CSS VARIABLES ============ */
 :root {
@@ -1247,7 +1248,7 @@ li {
 }
 
 /* ============ IMPORT BLOG STYLES ============ */
-@import url('blog.css');
+/* blog.css rimosso: file inesistente, @import produceva 404 a ogni pagina */
 
 /* ===== Ticker "officina aperta" ===== */
 
