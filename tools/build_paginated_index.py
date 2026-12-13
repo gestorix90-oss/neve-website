@@ -225,6 +225,9 @@ def main():
         page = page[:g_start] + grid + page[g_end:]
         # head: canonical, titolo, descr, prev/next, og:url
         url = SITE + "/blog/" if n == 1 else SITE + f"/blog/page/{n}/"
+        # pulizia links ereditati dalla shell (accumulo tra build)
+        page = re.sub(r'\s*<link rel="(?:prev|next)"[^>]*>', "", page)
+        page = re.sub(r'\s*<link rel="alternate" hreflang="it"[^>]*>', "", page)
         page = re.sub(r'<link rel="canonical" href="[^"]+"',
                       f'<link rel="canonical" href="{url}"', page)
         page = page.replace('<meta name="viewport"',
