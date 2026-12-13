@@ -1,0 +1,210 @@
+/* ============================================================
+   SoldiChiari — THEME 2.0 (additivo, si carica DOPO styles.css)
+   Stile: editoriale premium (rivista). Tipografia: Fraunces
+   (display) + Inter (testo), self-hosted, subset latino.
+   Regole: niente !important, niente layout rotto se manca
+   motion.js (animazioni solo sotto .js-motion).
+   ============================================================ */
+
+/* ---------- Fonti (woff2 variabili, font-display: swap) ---------- */
+@font-face{
+  font-family:'Inter';font-style:normal;font-weight:400 700;font-display:swap;
+  src:url('../fonts/inter-400700r.woff2') format('woff2');
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face{
+  font-family:'Fraunces';font-style:normal;font-weight:500 700;font-display:swap;
+  src:url('../fonts/fraunces-500700r.woff2') format('woff2');
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face{
+  font-family:'Fraunces';font-style:italic;font-weight:500 600;font-display:swap;
+  src:url('../fonts/fraunces-500600i.woff2') format('woff2');
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+
+/* ---------- Token aggiuntivi ---------- */
+:root{
+  --font-sans:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+  --font-display:'Fraunces',ui-serif,Georgia,'Times New Roman',serif;
+  /* scala modulare 1.25, clamp per fluidità mobile→desktop */
+  --t-xs:clamp(.78rem,.76rem + .1vw,.82rem);
+  --t-sm:clamp(.86rem,.84rem + .12vw,.92rem);
+  --t-base:clamp(1rem,.97rem + .16vw,1.075rem);
+  --t-md:clamp(1.12rem,1.08rem + .2vw,1.25rem);
+  --t-lg:clamp(1.32rem,1.24rem + .4vw,1.55rem);
+  --t-xl:clamp(1.6rem,1.44rem + .8vw,2.1rem);
+  --t-2xl:clamp(1.95rem,1.66rem + 1.5vw,2.9rem);
+  --t-hero:clamp(2.35rem,1.7rem + 3.4vw,4.4rem);
+  /* conversione: CTA ad alto contrasto su navy */
+  --cta:#34d399;
+  --cta-strong:#2ee59c;
+  --cta-ink:#062518;
+  --cta-shadow:0 10px 28px -12px rgba(52,211,153,.45);
+  --focus:#8fc6bd;
+  --shadow-1:0 1px 2px rgba(2,8,18,.5);
+  --shadow-2:0 12px 30px -12px rgba(2,8,18,.65);
+  --shadow-3:0 22px 48px -16px rgba(2,8,18,.75);
+  --ease-out:cubic-bezier(.22,.75,.24,1);
+  --measure:72ch;
+}
+
+/* ---------- Tipografia base ---------- */
+html{font-size:16px;-webkit-text-size-adjust:100%}
+body{
+  font-family:var(--font-sans);
+  font-size:var(--t-base);
+  line-height:1.68;
+  font-feature-settings:'cv02','cv03','cv04','tnum' 0;
+  text-rendering:optimizeLegibility;
+}
+h1,h2,h3,.hero-title,.section-title{
+  font-family:var(--font-display);
+  font-weight:600;
+  letter-spacing:-.015em;
+  line-height:1.12;
+  text-wrap:balance;
+}
+h4,h5{line-height:1.25;text-wrap:balance}
+p{text-wrap:pretty}
+::selection{background:var(--accent-soft);color:var(--text-primary)}
+:focus-visible{outline:2px solid var(--focus);outline-offset:3px;border-radius:4px}
+a:not([class]), .prose a{
+  text-decoration-color:var(--accent-line);
+  text-underline-offset:.18em;
+}
+
+/* ---------- Titoli eroe in stile rivista ---------- */
+.hero-title,.section-title{font-weight:650}
+.hero-title .title-line.accent,.section-title .accent{
+  font-style:italic;font-weight:500;
+  color:var(--text-primary);
+}
+.section-tag{letter-spacing:.08em}
+
+/* ---------- Corpo articolo: leggibilità editoriale ---------- */
+.article-content{max-width:var(--measure);margin-inline:auto}
+.article-content p{margin-block:0 1.15em}
+.article-content h2{margin-top:2.2em;font-size:var(--t-xl)}
+.article-content h3{margin-top:1.9em;font-size:var(--t-lg)}
+.article-content li{margin-block:.3em}
+.article-content blockquote{
+  font-family:var(--font-display);font-style:italic;font-weight:500;
+  font-size:var(--t-md);line-height:1.5;
+  border-left:3px solid var(--cta);
+  padding-left:1.2em;margin:1.6em 0;color:var(--text-primary);
+}
+/* capolettera solo sul primo paragrafo del post (mai dentro box/FAQ) */
+.article-content>section>p:first-of-type::first-letter,
+.article-content>div>p:first-of-type::first-letter{
+  font-family:var(--font-display);font-weight:600;
+  font-size:3.1em;line-height:.82;float:left;
+  padding:.06em .12em 0 0;color:var(--tono-2);
+}
+
+/* ---------- Card blog: hover fisico, immagine che respira ---------- */
+.blog-card{
+  border-radius:16px;overflow:hidden;
+  box-shadow:var(--shadow-1);
+  transition:transform .28s var(--ease-out),box-shadow .28s var(--ease-out),border-color .28s;
+  will-change:transform;
+}
+.blog-card:hover,.blog-card:focus-visible{
+  transform:translateY(-4px);
+  box-shadow:var(--shadow-3);
+  border-color:var(--accent-line);
+}
+.blog-card img{transition:transform .5s var(--ease-out)}
+.blog-card:hover img{transform:scale(1.045)}
+.blog-card .blog-content h3{font-size:var(--t-md);letter-spacing:-.01em}
+.blog-card .blog-content p{
+  display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;
+  overflow:hidden;font-size:var(--t-sm);line-height:1.55;
+}
+.blog-meta,.blog-card time{font-variant-numeric:tabular-nums;font-size:var(--t-xs);letter-spacing:.03em}
+.blog-category{letter-spacing:.06em;font-weight:600;font-size:.72rem}
+
+/* ---------- CTA orientate alla conversione ---------- */
+.btn,.sc-cta,.nav-cta{
+  transition:transform .18s var(--ease-out),box-shadow .18s var(--ease-out),background-color .18s;
+}
+.nav-cta{background:var(--cta);color:var(--cta-ink);font-weight:700;border-radius:10px}
+.nav-cta:hover{background:var(--cta-strong);transform:translateY(-1px);box-shadow:var(--cta-shadow)}
+.btn-primary{
+  display:inline-flex;align-items:center;gap:.5em;
+  background:var(--cta);color:var(--cta-ink);
+  font-weight:700;font-size:1rem;line-height:1;
+  padding:.95em 1.6em;border-radius:12px;border:0;
+  box-shadow:var(--cta-shadow);text-decoration:none;
+}
+.btn-primary:hover{background:var(--cta-strong);transform:translateY(-2px)}
+.btn-primary:active{transform:translateY(0)}
+.btn-ghost{
+  display:inline-flex;align-items:center;gap:.5em;
+  color:var(--text-primary);font-weight:600;
+  padding:.9em 1.4em;border-radius:12px;
+  border:1px solid var(--accent-line);background:transparent;text-decoration:none;
+  transition:border-color .18s,background-color .18s;
+}
+.btn-ghost:hover{border-color:var(--tono-2);background:var(--accent-soft)}
+
+/* ---------- Paginazione SEO (/blog/ + /blog/page/N/) ---------- */
+.sc-pagination{
+  display:flex;flex-wrap:wrap;gap:.45rem;justify-content:center;align-items:center;
+  margin:2.6rem auto 1rem;padding:0;
+  font-size:var(--t-sm);
+}
+.sc-pagination a,.sc-pagination span{
+  min-width:2.6em;padding:.65em .9em;text-align:center;
+  border:1px solid var(--border);border-radius:10px;
+  color:var(--text-secondary);text-decoration:none;background:var(--bg-card);
+  font-variant-numeric:tabular-nums;font-weight:600;
+  transition:color .18s,border-color .18s,transform .18s var(--ease-out),background-color .18s;
+}
+.sc-pagination a:hover{color:var(--text-primary);border-color:var(--accent-line);transform:translateY(-1px)}
+.sc-pagination [aria-current="page"]{
+  background:var(--cta);border-color:var(--cta);color:var(--cta-ink);
+}
+.sc-pagination .sc-gap{border:0;background:none;min-width:1.4em;padding:.65em 0}
+.sc-pag-info{text-align:center;color:var(--text-muted);font-size:var(--t-xs);margin-top:.9rem}
+
+/* ---------- Reveal (solo con JS attivo, mai blocchi se JS è off) ---------- */
+.js-motion .reveal{
+  opacity:0;transform:translateY(16px);
+  transition:opacity .55s var(--ease-out) var(--d,0ms),transform .55s var(--ease-out) var(--d,0ms);
+}
+.js-motion .reveal.is-in{opacity:1;transform:none}
+.no-motion .reveal{opacity:1;transform:none}
+
+/* ---------- Header che si compatta allo scroll ---------- */
+.js-motion header.site-header,.js-motion nav.site-header,.js-motion header header,.js-motion nav.navbar{
+  transition:backdrop-filter .3s,box-shadow .3s,background-color .3s;
+}
+.js-motion .sc-scrolled{
+  background:color-mix(in srgb,var(--bg-primary) 86%,transparent);
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+  box-shadow:var(--shadow-2);
+}
+
+/* ---------- Form e input ---------- */
+input,select,textarea{font-family:inherit;font-size:var(--t-base)}
+input:focus,select:focus,textarea:focus{border-color:var(--focus);outline:none;box-shadow:0 0 0 3px var(--accent-soft)}
+
+/* ---------- Fine lettura: stima onesta (solo stile) ---------- */
+.sc-reading-wrap{display:flex;gap:.8em;align-items:center;color:var(--text-muted);font-size:var(--t-sm)}
+
+/* ---------- Rispetto per chi non vuole animazioni ---------- */
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{
+    animation-duration:.01ms !important;animation-iteration-count:1 !important;
+    transition-duration:.01ms !important;scroll-behavior:auto !important;
+  }
+  .js-motion .reveal{opacity:1;transform:none}
+}
+
+/* ---------- Stampa pulita degli articoli ---------- */
+@media print{
+  nav,footer,.hero-particles,.scroll-progress,.sc-pagination,.nav-cta,.btn-primary,.btn-ghost{display:none !important}
+  body{background:#fff;color:#000}
+  .article-content{max-width:none}
+}

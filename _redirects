@@ -5,3 +5,7 @@ _scripts/*   /404.html  404
 /netlify.toml /404.html  404
 /CNAME        /404.html  404
 /*.md         /404.html  404
+
+# --- Indie blog paginata (301): /blog/blog.html -> /blog/ ---
+/blog/blog.html   /blog/   301!
+/blog.html        /blog/   301!
