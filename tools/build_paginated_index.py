@@ -60,7 +60,7 @@ def head_meta(path):
     t = rd(path)
     title = re.search(r"<title>([^<]+?)\s*(?:[—–|-]\s*(?:SoldiChiari|Calcolo reale)[^<]*)?</title>", t)
     desc  = re.search(r'<meta name="description" content="([^"]+)"', t)
-    dp    = re.search(r'"datePublished":\s*"([0-9-]{8,10})"', t)
+    dp    = re.search(r'"datePublished":\s*"([0-9-]{8,10})', t)  # senza " finale: accetta anche i timestamp ISO completi (2026-12-21T09:00:00+01:00)
     body  = re.sub(r"<script.*?</script>|<style.*?</style>", " ", t, flags=re.S)
     # se manca la meta description, usa il primo paragrafo vero del corpo
     desc_txt = desc.group(1).strip() if desc else ""
