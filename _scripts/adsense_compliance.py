@@ -21,6 +21,7 @@ ROOT = Path(__file__).resolve().parent.parent
 
 # Pagine che POSSONO mostrare annunci: contenuto editoriale sostanziale (>=900 parole).
 ADSENSE_ALLOWED = {
+    "blog/bce-rialzo-tassi-dicembre-2026-cosa-cambia-per-i-risparmi.html",
     "bandi.html",
     "blog/14-mensilita-conviene.html",
     "blog/24-milioni-italiani-non-pagano-irpef-2026-09.html",
