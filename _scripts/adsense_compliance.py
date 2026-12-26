@@ -21,6 +21,7 @@ ROOT = Path(__file__).resolve().parent.parent
 
 # Pagine che POSSONO mostrare annunci: contenuto editoriale sostanziale (>=900 parole).
 ADSENSE_ALLOWED = {
+    "blog/dichiarazione-redditi-2027-scadenze-novita.html",
     "blog/aste-bot-btp-calendario-2027.html",
     "blog/conto-deposito-2027-tassazione-26-bollo.html",
     "blog/inflazione-novembre-2026-5-4-percento-istan.html",
