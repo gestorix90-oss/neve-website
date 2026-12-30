@@ -41,7 +41,7 @@ def fmt_it(d):
 
 def main():
     sm = open(os.path.join(ROOT, 'sitemap.xml'), encoding='utf-8').read()
-    locs = re.findall(r'<loc>https://soldichiari\.com/([^<]+)</loc>', sm)
+    locs = re.findall(r'<loc>https://soldichiari\.com/?([^<]*)</loc>', sm)
     n_art = sum(1 for l in locs if l.startswith('blog/') and l.endswith('.html'))
     n_tool = sum(1 for l in locs if l.startswith('tools/') and l.endswith('.html'))
     n_pag = len(locs)
