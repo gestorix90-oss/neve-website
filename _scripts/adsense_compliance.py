@@ -21,6 +21,7 @@ ROOT = Path(__file__).resolve().parent.parent
 
 # Pagine che POSSONO mostrare annunci: contenuto editoriale sostanziale (>=900 parole).
 ADSENSE_ALLOWED = {
+    "blog/manovra-2027-novita-legge-bilancio.html",
     "blog/canone-rai-2027-90-euro-scadenze-esenzione.html",
     "blog/fondo-pensione-2027-plafond-5300-euro.html",
     "blog/dichiarazione-redditi-2027-scadenze-novita.html",
@@ -33,7 +34,6 @@ ADSENSE_ALLOWED = {
     "blog/14-mensilita-conviene.html",
     "blog/24-milioni-italiani-non-pagano-irpef-2026-09.html",
     "blog/accise-gasolio-aumento-6-ottobre-2026-ansa-6-ottobre-2026.html",
-    "blog/accise-gasolio-sconto-scadenza-5-ottobre-2026-ansa-5-ottobre-2026.html",
     "blog/aumento-stipendio-quanto-netto.html",
     "blog/come-leggere-busta-paga.html",
     "blog/cuneo-fiscale-2026.html",
