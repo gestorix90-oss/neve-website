@@ -240,6 +240,9 @@ def main():
         page = page.replace("https://soldichiari.com/blog/blog.html", url)
         page = re.sub(r"<title>[^<]*</title>",
                       f"<title>Blog: stipendio netto, tasse e risparmio{suffix} — SoldiChiari</title>", page)
+        if suffix:
+            page = re.sub(r'(<meta name="description" content="[^"]*)"[/>]',
+                          r'\1%s">' % suffix.replace('"', ''), page, count=1)
         page = re.sub(r'<meta property="og:url" content="[^"]*"',
                       f'<meta property="og:url" content="{url}"', page)
         if "og:url" not in page:

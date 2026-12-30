@@ -14,6 +14,28 @@ import re, glob, os, datetime
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MESI = ['gen','feb','mar','apr','mag','giu','lug','ago','set','ott','nov','dic']
 
+def img_dims(root, rel):
+    """Dimensioni reali da PNG (IHDR) o WebP (VP8/VP8X), altrimenti default 1200x540."""
+    try:
+        b = open(os.path.join(root, rel.lstrip('/').replace('/', os.sep)), 'rb').read(40)
+        if b[:8] == b'\x89PNG\r\n\x1a\n':
+            import struct
+            w, h = struct.unpack('>II', b[16:24]); return w, h
+        if b[:4] == b'RIFF' and b[8:12] == b'WEBP':
+            if b[12:16] == b'VP8X':
+                import struct
+                return 1 + struct.unpack('<I', b'\x00' + b[24:27])[0], 1 + struct.unpack('<I', b'\x00' + b[27:30])[0]
+            if b[12:16] == b'VP8 ':
+                w, h = b[26] | (b[27] & 0x3f) << 8, b[28] | (b[29] & 0x3f) << 8
+                return w, h
+            if b[12:16] == b'VP8L':
+                import struct
+                bits = struct.unpack('<I', b[21:25])[0]
+                return (bits & 0x3fff) + 1, ((bits >> 14) & 0x3fff) + 1
+    except Exception:
+        pass
+    return 1200, 540
+
 def fmt_it(d):
     return "%d %s %d" % (d.day, MESI[d.month - 1], d.year)
 
@@ -75,16 +97,17 @@ def main():
     def card5(p):
         d, fn, title, desc, img = p
         dd = fmt_it(datetime.date.fromisoformat(d))
+        w, h = img_dims(ROOT, img)
         return ('                            <article class="blog-card" data-aos="fade-up">\n'
                 '                                <div class="blog-image-wrapper">\n'
-                '                                    <img src="%s" alt="" class="blog-hero-svg" width="1200" height="540" loading="lazy" decoding="async">\n'
+                '                                    <img src="%s" alt="" class="blog-hero-svg" width="%d" height="%d" loading="lazy" decoding="async">\n'
                 '                                </div>\n'
                 '                                <div class="blog-content">\n'
                 '                                    <span class="blog-date">%s</span>\n'
                 '                                    <h3><a href="blog/%s">%s</a></h3>\n'
                 '                                    <p>%s</p>\n'
                 '                                </div>\n'
-                '                            </article>') % (img.lstrip('/'), dd.capitalize(), fn, title, desc)
+                '                            </article>') % (img.lstrip('/'), w, h, dd.capitalize(), fn, title, desc)
     grid = '\n' + '\n'.join(card5(p) for p in posts[:5])
     m = re.search(r'(<div class="blog-grid">)(.*?)(\n\s*</div>\s*\n\s*<div class="text-center")', h, re.S)
     if m:
