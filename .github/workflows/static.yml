@@ -26,6 +26,8 @@ jobs:
       # _scripts, export), i file dell'host precedente (netlify.toml, _headers,
       # _redirects) e i file di progetto non fanno parte del sito e non devono
       # essere raggiungibili dal web.
+      - name: Aggiorna numeri homepage (da sitemap + articoli reali)
+        run: python3 _scripts/aggiorna_homepage.py
       - name: Prepara i file pubblici in _site
         run: |
           mkdir -p _site
