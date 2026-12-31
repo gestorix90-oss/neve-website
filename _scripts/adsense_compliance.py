@@ -21,6 +21,7 @@ ROOT = Path(__file__).resolve().parent.parent
 
 # Pagine che POSSONO mostrare annunci: contenuto editoriale sostanziale (>=900 parole).
 ADSENSE_ALLOWED = {
+    "blog/buoni-fruttiferi-postali-2027-rendimento-tassazione.html",
     "blog/manovra-2027-novita-legge-bilancio.html",
     "blog/canone-rai-2027-90-euro-scadenze-esenzione.html",
     "blog/fondo-pensione-2027-plafond-5300-euro.html",
