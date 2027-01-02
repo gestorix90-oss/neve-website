@@ -100,14 +100,14 @@ def main():
         w, h = img_dims(ROOT, img)
         return ('                            <article class="blog-card" data-aos="fade-up">\n'
                 '                                <div class="blog-image-wrapper">\n'
-                '                                    <img src="%s" alt="" class="blog-hero-svg" width="%d" height="%d" loading="lazy" decoding="async">\n'
+                '                                    <img src="%s" alt="%s" class="blog-hero-svg" width="%d" height="%d" loading="lazy" decoding="async">\n'
                 '                                </div>\n'
                 '                                <div class="blog-content">\n'
                 '                                    <span class="blog-date">%s</span>\n'
                 '                                    <h3><a href="blog/%s">%s</a></h3>\n'
                 '                                    <p>%s</p>\n'
                 '                                </div>\n'
-                '                            </article>') % (img.lstrip('/'), w, h, dd.capitalize(), fn, title, desc)
+                '                            </article>') % (img.lstrip('/'), title.replace('"', '&quot;'), w, h, dd.capitalize(), fn, title, desc)
     grid = '\n' + '\n'.join(card5(p) for p in posts[:5])
     m = re.search(r'(<div class="blog-grid">)(.*?)(\n\s*</div>\s*\n\s*<div class="text-center")', h, re.S)
     if m:
