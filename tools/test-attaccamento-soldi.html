@@ -303,5 +303,7 @@ function riparti(){
 }
 </script>
   <script defer src="../assets/js/motion.js"></script>
+<div style="max-width:640px;margin:24px auto;padding:0 16px"><button onclick="condividiRisultato()" style="background:#3b82f6;color:#fff;border:none;border-radius:8px;padding:10px 18px;font-size:15px;cursor:pointer">📤 Condividi il risultato</button><span id="shareMsg" style="margin-left:10px;color:#22c55e"></span><p style="margin:14px 0 0">Altri strumenti gratuiti: <a href="../tools/calcolo-stipendio-netto.html">Stipendio netto</a> · <a href="../tools/debt-tracker.html">Debiti</a> · <a href="../tools/savings-simulator.html">Simulatore di risparmio</a> · <a href="../tools/budget-calculator.html">Budget familiare 50/30/20</a></p></div>
+<script>function condividiRisultato(){var el=document.getElementById("risultato");var r=el?el.innerText.trim().slice(0,500):"";var txt="Risultato del calcolo su SoldiChiari — "+document.title.split("—")[0].trim();var d="soldichiari.com: ";var body=txt+"\n"+r+"\n"+d+location.href;if(navigator.share){navigator.share({title:document.title,text:txt+"\n"+r,url:location.href}).catch(function(){});}else if(navigator.clipboard){navigator.clipboard.writeText(body).then(function(){var m=document.getElementById("shareMsg");m.textContent="Copiato negli appunti";setTimeout(function(){m.textContent=""},2500);});}}</script>
 </body>
 </html>
